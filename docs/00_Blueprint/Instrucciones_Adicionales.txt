@@ -1,0 +1,58 @@
+estas son las instrucciones y bases generales (trello) ademas del documento entregado:
+
+
+GUÍA — Alcance aprobado: Mazinger urbano estático + humo
+ALCANCE APROBADO
+
+Mazinger Z estático y low poly junto a un edificio.
+
+Suelo/entorno urbano sencillo.
+
+Humo obligatorio simple; fuego pequeño opcional.
+
+Sin rig, caminata, combate ni físicas complejas.
+
+Entregables: archivos .blend, mazinger.glb, entorno_urbano.glb, prototipo Three.js con OrbitControls, informe de 1–2 páginas y MP4 de evidencia.
+
+Fecha límite: 9 de diciembre de 2026.
+
+
+
+
+GUÍA — Flujo colaborativo, archivos y nomenclatura Blender
+
+FLUJO COLABORATIVO
+
+Manuel: mz_central.blend, materiales.blend y escena_maestra.blend.
+
+David: mz_extremidades.blend y entorno_urbano.blend.
+
+Nunca editar el mismo .blend simultáneamente.
+
+Integrar durante producción mediante Link; usar Append en la copia final consolidada.
+
+Usar la misma versión de Blender, rutas relativas y nombres estables.
+
+GitHub para web y documentación; carpeta compartida con historial para .blend.
+
+NOMENCLATURA
+MZ_Head_Helmet, MZ_Forearm_L/R, ENV_Building_01, MAT_MZ_Red, T_MZ_Body_BaseColor_1024.png.
+
+GUÍA — Entrega Teams: ZIP único + README + MP4
+
+
+ENTREGA CONFIRMADA
+
+Plataforma: Microsoft Teams.
+
+Un único archivo: MazingerZ_Fase2_Becker_Rodriguez.zip.
+
+Sin tamaño máximo indicado por el profesor.
+
+La web debe ejecutarse mediante servidor local y sin depender de rutas personales.
+
+Incluir README_INSTRUCCIONES.txt, archivos Blender, dos GLB, carpeta web, informe PDF, capturas, créditos/licencias y Demo_Fase2_Becker_Rodriguez.mp4.
+
+Validar el ZIP descomprimido en otra computadora antes de subirlo.
+
+Fecha límite: 9 de diciembre de 2026; falta confirmar la hora exacta de cierre en Teams.

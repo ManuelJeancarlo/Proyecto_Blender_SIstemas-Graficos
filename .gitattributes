@@ -1,2 +1,20 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+# Normalización de texto
+* text=auto eol=lf
+
+# Binarios: Git no debe convertirlos
+*.blend binary
+*.blend1 binary
+*.blend2 binary
+*.glb binary
+*.gltf binary
+*.bin binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.jfif binary
+*.pdf binary
+*.mp4 binary
+*.zip binary
+*.psd binary
+*.tga binary
+*.exr binary
