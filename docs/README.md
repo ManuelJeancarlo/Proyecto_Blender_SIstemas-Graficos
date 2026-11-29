@@ -12,6 +12,7 @@ Documentos transversales:
 
 - [`FLUJO_COLABORATIVO.md`](FLUJO_COLABORATIVO.md) — roles, archivos, Link/Append y versiones.
 - [`NOMENCLATURA.md`](NOMENCLATURA.md) — prefijos, nombres de objetos, materiales y texturas.
+- [`CREDITOS_LICENCIAS.md`](CREDITOS_LICENCIAS.md) — autoría, licencias de software y uso de referencias.
 
 ## Regla
 

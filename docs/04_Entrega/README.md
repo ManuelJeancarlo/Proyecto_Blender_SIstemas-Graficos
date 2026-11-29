@@ -14,7 +14,7 @@ MazingerZ_Fase2_Becker_Rodriguez.zip
 - [ ] Carpeta `web/` completa y funcional con servidor local.
 - [ ] Informe PDF (1–2 páginas de Fase 2; documento final de máximo 5 páginas).
 - [ ] Capturas sólidas y wireframe.
-- [ ] Créditos y licencias.
+- [ ] Créditos y licencias (`docs/CREDITOS_LICENCIAS.md`, exportado a PDF o TXT).
 - [ ] `Demo_Fase2_Becker_Rodriguez.mp4` (máximo 3 minutos).
 
 ## Checklist antes de subir

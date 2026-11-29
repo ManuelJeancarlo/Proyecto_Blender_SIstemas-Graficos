@@ -31,7 +31,7 @@ MazingerZ_Fase2_Becker_Rodriguez/
 ├─ docs/
 │  ├─ Informe_Fase2_Becker_Rodriguez.pdf
 │  ├─ capturas/
-│  └─ creditos_licencias.txt
+│  └─ creditos_licencias.txt   (exportado desde docs/CREDITOS_LICENCIAS.md)
 └─ Demo_Fase2_Becker_Rodriguez.mp4
 ```
 
