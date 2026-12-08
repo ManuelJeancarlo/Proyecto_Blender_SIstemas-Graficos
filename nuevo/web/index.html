@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Mazinger Z urbano · Sistemas Gráficos</title>
+  <link rel="stylesheet" href="./css/style.css">
+  <!-- Three.js vendorizado en lib/three: el visor funciona sin internet, pero requiere un servidor local -->
+  <script type="importmap">
+    {"imports": {"three": "./lib/three/build/three.module.js", "three/addons/": "./lib/three/examples/jsm/"}}
+  </script>
+</head>
+<body>
+  <div id="loader"><div id="loader-text">Cargando escena...</div><div id="loader-bar"><div id="loader-fill"></div></div></div>
+
+  <aside id="panel">
+    <h1>Mazinger Z urbano</h1>
+    <p class="sub">Proyecto Final · Sistemas Gráficos</p>
+    <button id="btn-ref">Vista de referencia</button>
+    <label><input type="checkbox" id="chk-rotate"> Auto-rotar</label>
+    <label><input type="checkbox" id="chk-wire"> Wireframe</label>
+    <label><input type="checkbox" id="chk-smoke" checked> Humo</label>
+    <label><input type="checkbox" id="chk-eyes" checked> Ojos brillantes</label>
+    <div id="info">Haz clic en una pieza para ver su información.</div>
+    <p class="help">Arrastrar: orbitar · Rueda: zoom · Clic derecho: desplazar</p>
+  </aside>
+  <div id="stats"></div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
