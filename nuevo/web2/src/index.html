@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mazinger Z — Mundo Virtual Interactivo (Three.js)</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Pantalla de carga -->
+  <div id="loading-screen">
+    <div class="loader-box">
+      <div class="spinner"></div>
+      <h2 id="loading-title">Cargando Escena 3D de Mazinger Z...</h2>
+      <p id="loading-detail">Buscando modelo en ../assets/models/mazinger_escena.glb</p>
+      <div class="progress-bar"><div id="progress-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- HUD Superior -->
+  <header id="hud-header">
+    <div class="brand">
+      <span class="badge">UTP • SISTEMAS GRÁFICOS</span>
+      <h1>MAZINGER Z — DEFENSA EN LA CIUDAD</h1>
+    </div>
+    <div class="hud-stats">
+      <span id="fps-counter">FPS: --</span>
+      <span id="selected-part">Selección: Ninguna (haz clic sobre Mazinger o edificios)</span>
+    </div>
+  </header>
+
+  <!-- Panel de Control Interactivo -->
+  <aside id="control-panel">
+    <div class="panel-section">
+      <h3>Cámaras</h3>
+      <div class="btn-grid">
+        <button class="btn active" data-cam="cinematic">Vista Cinemática</button>
+        <button class="btn" data-cam="low">Contrapicado Heroico</button>
+        <button class="btn" data-cam="head">Detalle Cabeza / Pilder</button>
+        <button class="btn" data-cam="street">Nivel de Calle</button>
+      </div>
+    </div>
+
+    <div class="panel-section">
+      <h3>Acciones y Animación</h3>
+      <div class="btn-grid">
+        <button id="btn-idle" class="btn active">Postura Guardia</button>
+        <button id="btn-rocket" class="btn">Puño Cohete</button>
+        <button id="btn-breastfire" class="btn">Fuego de Pecho</button>
+        <button id="btn-pilder" class="btn">Acople Pilder</button>
+      </div>
+    </div>
+
+    <div class="panel-section">
+      <h3>Iluminación y Atmósfera</h3>
+      <div class="btn-grid">
+        <button id="btn-day" class="btn active">Día Despejado</button>
+        <button id="btn-sunset" class="btn">Atardecer</button>
+        <button id="btn-night" class="btn">Alerta Nocturna</button>
+        <button id="btn-smoke" class="btn active">Humo: ON</button>
+      </div>
+      <label class="slider-label">
+        Intensidad Bloom Ojos / Armas: <span id="bloom-val">0.90</span>
+        <input type="range" id="bloom-slider" min="0" max="2.2" step="0.05" value="0.90" />
+      </label>
+    </div>
+
+    <div class="panel-section">
+      <h3>Inspector de Piezas (Raycasting)</h3>
+      <div id="inspector-card">
+        <p>Haz clic en cualquier parte de la escena 3D para inspeccionar su malla, material y activar su respuesta interactiva.</p>
+      </div>
+      <button id="btn-reset-parts" class="btn full-width">Restaurar Piezas / Reiniciar</button>
+    </div>
+  </aside>
+
+  <!-- Guía rápida inferior -->
+  <footer id="hud-footer">
+    <span><strong>Click Izquierdo + Arrastrar:</strong> Rotar cámara</span>
+    <span><strong>Click Derecho + Arrastrar:</strong> Desplazar</span>
+    <span><strong>Rueda:</strong> Zoom</span>
+    <span><strong>Click sobre objeto:</strong> Seleccionar / Activar</span>
+    <span><strong>Teclas 1-4:</strong> Cámaras | <strong>Espacio:</strong> Pausa animación</span>
+  </footer>
+
+  <!-- Contenedor WebGL -->
+  <main id="canvas-container"></main>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

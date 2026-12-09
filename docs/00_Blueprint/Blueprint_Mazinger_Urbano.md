@@ -1,99 +1,61 @@
 # Blueprint — Mazinger Z urbano
 
-**Proyecto:** Mazinger Z urbano: el gigante y la ciudad
-**Curso:** Sistemas Gráficos — Semestre II 2026
-**Profesor:** Ezequiel Aguilar González
-**Equipo:** Manuel Becker · David Rodríguez
-**Entrega:** 9 de diciembre de 2026 (Microsoft Teams)
-**Estado:** alcance aprobado; blockout de proporciones completado.
-
----
+**Curso:** Sistemas Gráficos — II-2026 · **Profesor:** Ezequiel Aguilar González
+**Equipo:** Manuel Becker · David Rodríguez · **Entrega:** 9-dic-2026 (Teams)
+**Estado:** alcance cumplido; falta el video.
 
 ## 1. Idea
 
-Una escena 3D estática y de estilo **low poly** donde Mazinger Z aparece a escala gigante en un entorno urbano contemporáneo. La composición busca el contraste entre el robot, un edificio icónico y la ciudad, con una atmósfera de destrucción contenida: **humo obligatorio** y **fuego pequeño opcional**.
+Mazinger Z a escala gigante en una avenida urbana, entre edificios, con humo y ojos brillantes. La referencia es una imagen de Mazinger junto a una torre icónica: el contraste de escala es la narrativa. La escena se publica en la web con Three.js para que el usuario la recorra con OrbitControls y la inspeccione pieza por pieza.
 
-La escena se exporta a GLB y se presenta en una aplicación web con **Three.js** y **OrbitControls**, pensada para que el usuario recorra el modelo, lo inspeccione y active algunas interacciones básicas.
+## 2. Alcance
 
-## 2. Alcance aprobado
-
-Incluido:
-
-- Mazinger Z estático, low poly, junto a un edificio.
-- Suelo y entorno urbano sencillo.
-- Humo simple obligatorio; fuego pequeño opcional.
-- Exportación a `.glb` (`mazinger.glb`, `entorno_urbano.glb`).
-- Prototipo Three.js con OrbitControls.
-- Informe de 1–2 páginas y video MP4 de evidencia.
-
-Excluido:
-
-- Rig, caminata, combate o físicas complejas.
-- Animación del personaje.
-- Simulación de humo/fuego con fluidos.
+**Incluido (y realizado):** Mazinger estático con pose (piernas abiertas, rodillas y codos flexionados), 10 edificios, calle, aceras y suelo, humo simple, ojos emisivos, GLB y web con interactividad.
+**Excluido:** rig, caminata, combate, físicas y simulación de fluidos. (No se incluyen explosiones.)
 
 ## 3. Elementos 3D
 
-| Elemento | Piezas | Responsable |
-|---|---|---|
-| Mazinger — parte central | Cabeza, casco, cuernos, rostro, cuello, pecho, placas rojas, abdomen, cintura, pelvis | Manuel |
-| Mazinger — extremidades | Hombros, brazos, antebrazos, manos, caderas, muslos, rodillas, espinillas, pies | David |
-| Entorno | Suelo, edificios, vialidad, props | David |
-| Atmósfera | Humo, fuego opcional | Ambos |
-| Materiales | Paleta `MAT_MZ_*` y `MAT_ENV_*` | Manuel |
+| Elemento | Detalle |
+|---|---|
+| Mazinger | 22 mallas · 11 942 triángulos · 11 materiales · UV y mapa de rugosidad |
+| Entorno | 14 mallas (10 edificios + calle + 2 aceras + suelo) · 93 888 triángulos · 5 materiales |
+| Atmósfera | 21 nubes de humo (Blender) / sprites animados (web) |
+| Cámara y luz | `Camera_Escena` (35 mm, 4:5), `Sol` |
 
 ## 4. Estilo visual
 
-- **Low poly**, aristas limpias, volúmenes legibles.
-- Paleta: rojo Mazinger, negro azulado, blanco hueso, azul profundo, gris metálico y amarillo para ojos/acentos.
-- Iluminación de estudio con key cálida, fill fría y rim rojo.
-- Escala: 1 unidad = 1 metro. Mazinger mide **30 m** hasta el casco (≈31 m con cuernos).
+Paleta de Mazinger (negro, blanco, rojo, azul oscuro, gris metálico, amarillo en cuernos/ojos) con acabado metálico cepillado, fachadas de vidrio y concreto, cielo físico, sol cálido, contraluz y bruma. Escala: 1 unidad = 1 m; Mazinger ≈ 85 m, torre principal 105 m.
 
 ## 5. Referencias
 
-- `docs/02_Referencias/referencia_mazinger_urbano.jfif` — Mazinger gigante junto a la Torre Latinoamericana; referencia de escala, silueta y paleta.
-- Captura de Blender del modelo de referencia del curso (proporciones y piezas).
-- `docs/00_Blueprint/Enunciado_ProyectoFinal.pdf` — enunciado oficial.
-- `docs/00_Blueprint/Instrucciones_Adicionales.txt` — alcance aprobado y flujo colaborativo.
+Imágenes en `docs/02_Referencias/` y `blender/referencias/`: Mazinger junto a la torre (escala, composición, paleta), la figura low poly de referencia (proporciones y colores) y avances del modelado.
 
-## 6. Flujo de interacción en Three.js
+## 6. Interacción en Three.js
 
 ```text
-Carga de la página
-  └─ Precarga de mazinger.glb + entorno_urbano.glb
-       └─ Escena con cámara en 3/4
-            ├─ Arrastrar  → orbitar alrededor del robot
-            ├─ Scroll     → zoom
-            ├─ Click der. → pan
-            ├─ Auto-rotar → on/off
-            ├─ Wireframe  → on/off
-            └─ Reiniciar  → volver a la vista inicial
+Carga (progreso) → cámara de referencia fija (misma que Blender)
+ ├─ Arrastrar / rueda / clic derecho → OrbitControls (límites y amortiguación)
+ ├─ Vista de referencia → animación de regreso
+ ├─ Auto-rotar · Wireframe · Humo · Ojos brillantes → casillas
+ └─ Clic en una pieza → raycasting: caja resaltada + nombre, triángulos y material
 ```
 
-Interacciones previstas para la Fase 3:
+## 7. Entregables
 
-- Raycasting para seleccionar piezas y mostrar su nombre.
-- Botón para activar/desactivar el humo.
-- Cámara cinematográfica opcional.
-- Modo comparación blockout / modelo final.
-
-## 7. Entregables y fechas
-
-| Entregable | Formato | Fecha |
-|---|---|---|
-| Estructura, repo y versiones (P2-02) | GitHub + docs | 29 nov |
-| Blockout completo (P2-04) | `.blend` + capturas | 29 nov |
-| Cabeza, torso, pecho, abdomen y cintura (P2-05) | `mz_central.blend` | 1 dic |
-| Extremidades y entorno | `mz_extremidades.blend`, `entorno_urbano.blend` | 5 dic |
-| Materiales, humo y exportación GLB | `.blend`, `.glb` | 7 dic |
-| Web Three.js + informe + video | ZIP + MP4 | 9 dic |
-
-## 8. Riesgos
-
-| Riesgo | Mitigación |
+| Entregable | Estado |
 |---|---|
-| Proporciones inconsistentes entre central y extremidades | Blockout completo como referencia única; mismas unidades y origen. |
-| Edición simultánea del mismo `.blend` | Archivos separados + Link en escena maestra. |
-| Peso excesivo del GLB | Low poly, sin subdivisiones, texturas 1024, exportar solo lo necesario. |
-| El visor no carga en otra computadora | Servidor local, rutas relativas, Three.js vendorizado y prueba en el ZIP descomprimido. |
-| Tiempo | Priorizar alcance aprobado: robot + edificio + humo; fuego y extras al final. |
+| `.blend` finales | ✅ `blender/` |
+| `mazinger.glb` y `entorno_urbano.glb` | ✅ `nuevo/exports/models/` |
+| Web Three.js | ✅ `nuevo/web/` |
+| Documento final | ✅ `docs/01_Informes/Documento_Final.md` |
+| Video (máx. 3 min) | ⏳ último paso |
+
+## 8. Riesgos y estado
+
+| Riesgo | Estado |
+|---|---|
+| Proporciones inconsistentes entre partes | Resuelto: ajuste de pecho, brazos, antebrazos y cabeza |
+| Pies inclinados | Resuelto: suelas aplanadas |
+| Texturas del set de edificios ausentes | Resuelto con material procedural |
+| El visor no carga en otro equipo | Mitigado: Three.js vendorizado, rutas relativas; probar el ZIP descomprimido |
+| Peso del entorno (≈ 94 k triángulos) | Aceptable para web; se puede reducir si hace falta |

@@ -2,26 +2,24 @@
 
 ## Archivos
 
-- `referencia_mazinger_urbano.jfif` — Mazinger gigante junto a la Torre Latinoamericana. Referencia de escala, silueta, paleta y composición urbana.
-- Captura de Blender del modelo de referencia del curso (compartida por el equipo).
+- `referencia_mazinger_urbano.jfif` — Mazinger gigante junto a una torre; referencia de escala, composición, paleta y cámara de la escena final.
+- `20.JPG` — figura low poly de Mazinger usada para proporciones y colores.
+- `Mazinger_Z_%28Shin%29.webp`, `images.jpeg` — apoyo de silueta y detalles.
+
+Más referencias y avances en `blender/referencias/`.
 
 ## Uso
 
-Material de referencia académica para el Proyecto Final de Sistemas Gráficos. No se distribuye como asset del proyecto; solo se usa para inspirar proporciones, colores y composición.
-
-## Créditos
-
-- **Mazinger Z / Mazinkaiser** — Go Nagai / Dynamic Planning. Los derechos del personaje pertenecen a sus titulares. Este proyecto es un trabajo académico sin fines comerciales.
-- **Blender** — Blender Foundation, licencia GPL.
-- **Three.js** — three.js authors, licencia MIT.
-- **Tipografías** — fuentes del sistema (Segoe UI, Consolas), sin archivos externos.
+Material de referencia académica; no se distribuye como asset.
 
 ## Moodboard
 
 | Referencia | Qué aporta |
 |---|---|
-| Robot junto a la Torre Latinoamericana | Escala gigante, encuadre en contrapicado, ciudad como fondo. |
-| Captura de Blender del curso | Proporciones, piezas, paleta roja/negra/blanca/azul. |
-| Mazinger Z clásico | Silueta, cuernos, V del pecho, rejilla de boca. |
+| Robot junto a la torre | Escala gigante, ángulo aéreo, ciudad, bruma |
+| Figura low poly | Proporciones y colores (negro, blanco, rojo, azul) |
+| Mazinger clásico | Silueta, cuernos, V del pecho, rejilla |
 
-> Si se conoce el autor de la imagen de referencia, agregar el crédito aquí antes de la entrega.
+## Créditos
+
+Mazinger Z — Go Nagai / Dynamic Planning (uso académico). Autor de las imágenes de referencia: pendiente de identificar.

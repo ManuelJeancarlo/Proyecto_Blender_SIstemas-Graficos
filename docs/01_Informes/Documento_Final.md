@@ -20,11 +20,11 @@ El objetivo fue aplicar el flujo completo del curso: planificar, modelar, textur
 
 **Pose y proporciones.** Se contrastó el modelo con la referencia: las piernas ya ocupaban ≈ 56 % de la altura (54 % en la imagen), pero los hombros eran estrechos y los brazos largos. Se ensanchó el pecho y las placas (+25 %), se acortaron los brazos (−15 %), se engrosaron los antebrazos (+20 %) y se centró la cabeza, que estaba desplazada ≈ 0.7 m. La pose abre las piernas 12°, adelanta los muslos 10° y compensa las pantorrillas para mantener el pie plano; los antebrazos se flexionan 40° y 55°. Las suelas, que tenían ≈ 22° de inclinación, se aplanaron al mismo nivel para apoyar en la calle.
 
-**Materiales.** Se usan materiales Principled con color base por zona, sin mapas de imagen: negro (hombros, pecho, pelvis), blanco (abdomen, brazos), rojo (placas), azul oscuro (antebrazos, puños, pantorrillas), gris metálico (muslos) y un material emisivo para los ojos (`Ojos_Brillantes`, fuerza 12). Los materiales se asignan por caras dentro de cada objeto (por ejemplo, el brazo tiene hombro negro, brazo blanco y antebrazo azul).
+**Materiales y textura.** Se usan materiales Principled con color base por zona y una textura PBR sencilla: negro (hombros, pecho, pelvis), blanco (abdomen, brazos), rojo (placas), azul oscuro (antebrazos, puños, pantorrillas), gris metálico (muslos) y un material emisivo para los ojos (`Ojos_Brillantes`, fuerza 12). Los materiales se asignan por caras dentro de cada objeto (por ejemplo, el brazo tiene hombro negro, brazo blanco y antebrazo azul). A las 22 mallas se les generó un mapa UV (proyección en caja) y se creó un mapa de rugosidad de 512×512 px (`T_MZ_Metal_Rugosidad.png`, metal cepillado sin costuras, generado por código) que se aplica a 10 de los 11 materiales, todos menos los ojos, para que la superficie metálica varíe en vez de verse uniforme.
 
 **Entorno.** Se importaron 10 edificios del *Residential Buildings Set* (18–105 m) y se colocaron a ambos lados de una calle de 50 m con aceras y suelo. El edificio más alto queda junto al puño derecho, como en la referencia. Las texturas originales del set no estaban disponibles, así que se creó un material procedural (`Fachada_Procedural`): una rejilla de ventanas generada con nodos a partir de las coordenadas del objeto, con vidrio más brillante y metálico que el concreto de las paredes.
 
-**Humo, cámara y luz.** El humo son 21 esferas translúcidas agrupadas en la colección `Humo`, junto a los pies, en la calle y en dos columnas laterales. La cámara `Camera_Escena` (35 mm, formato vertical 4:5) reproduce el encuadre aéreo de la referencia, y una luz solar ilumina la escena.
+**Humo, cámara y luz.** El humo son 21 esferas translúcidas agrupadas en la colección `Humo`, junto a los pies, en la calle y en dos columnas laterales. La cámara `Camera_Escena` (35 mm, formato vertical 4:5) reproduce el encuadre aéreo de la referencia. La iluminación combina un cielo físico (*Sky Texture*), la luz solar `Sol`, un contraluz cálido (`Luz_Contraluz`) y un relleno frío (`Luz_Relleno`) para un ambiente de atardecer con bruma.
 
 ## 3. Optimización y exportación
 
@@ -34,7 +34,7 @@ Se exportan dos archivos desde la misma escena, conservando las posiciones:
 
 | Archivo | Contenido | Tamaño | Triángulos |
 |---|---|---|---|
-| `mazinger.glb` | 22 mallas de Mazinger | 0.74 MB | 11 942 |
+| `mazinger.glb` | 22 mallas de Mazinger (incluye la textura de rugosidad) | 0.92 MB | 11 942 |
 | `entorno_urbano.glb` | 10 edificios, calle, aceras, suelo | 5.79 MB | 93 888 |
 
 Medidas de optimización: modificadores aplicados en la exportación (espejo, solidify, bisel), escalas aplicadas a las mallas, normales corregidas tras espejar, sin cámaras ni luces dentro del GLB, y un número de materiales reducido (16 en total). Los materiales procedurales y el emisivo no viajan en glTF, por lo que se recrean en Three.js por nombre. El humo no se exporta: se genera en la web con sprites, que es más ligero que geometría.
@@ -69,7 +69,7 @@ web/
 - Los materiales procedurales y emisivos de Blender no se exportan a glTF; resolverlo en Three.js por nombre exigió coordinar nombres entre ambas herramientas.
 - Vendorizar Three.js y usar rutas relativas hace la entrega portátil, aunque exige un servidor local por el uso de módulos ES.
 
-**Limitaciones.** No hay texturas de imagen PBR (los materiales son por color y procedurales), no hay animación de personaje (fuera del alcance aprobado) y la iluminación en Blender es básica (una luz solar).
+**Limitaciones.** La texturización es sencilla (un solo mapa de rugosidad; no hay mapas de color ni normales), no hay animación de personaje (fuera del alcance aprobado) y la web aún debe probarse en equipos distintos al de desarrollo.
 
 ## 6. Bibliografía y recursos
 

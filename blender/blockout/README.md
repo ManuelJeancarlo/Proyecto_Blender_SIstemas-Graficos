@@ -1,43 +1,27 @@
-# Blockout completo
+# Escena final (blockout → escena)
 
-**Archivo:** `mz_blockout_completo.blend`
-**Versión:** v001
-**Propósito:** fijar las proporciones del personaje antes de modelar en detalle.
+**Archivo principal:** `MazingerEscena_Blockout2.blend` · respaldo: `MazingerEscena_Blockout.blend`.
 
 ## Contenido
 
-- Cuerpo completo de Mazinger Z a 30 m (≈31 m con cuernos).
-- Cabeza, torso, pecho, abdomen, cintura y pelvis modelados como volúmenes.
-- Extremidades como **placeholders** para David, con los nombres definitivos.
-- Suelo de blockout, cámara 3/4, cámara frontal ortográfica y luces de estudio.
-- Referencia humana de 1.80 m en la colección `REF` (oculta en render).
+- Mazinger a ≈ 85 m, de pie sobre una calle de 50 m de ancho, con las piernas abiertas y los codos y rodillas flexionados.
+- 10 edificios (18–105 m) a ambos lados; el más alto junto al puño derecho del robot, como en la referencia.
+- `Calle`, `Acera_Izq`, `Acera_Der` y `Suelo`.
+- Humo: 21 nubes translúcidas.
+- `Camera_Escena` (35 mm, encuadre vertical 1080×1350), luz `Sol`, `Luz_Contraluz` (cálida, desde atrás), `Luz_Relleno` (fría, frontal) y cielo físico (Sky Texture) en el World.
+- Mazinger con UV (proyección en caja) y mapa de rugosidad `T_MZ_Metal_Rugosidad.png` en 10 materiales.
 
-## Proporciones clave
+## Ajustes respecto al modelo base
 
-| Zona | Altura / medida |
+| Ajuste | Valor |
 |---|---|
-| Altura al casco | 30.00 m |
-| Altura con cuernos | ≈31.0 m |
-| Pie a rodilla | 7.30 m |
-| Cadera | 13.30 m |
-| Cintura | 16.00–17.60 m |
-| Abdomen | 17.60–20.20 m |
-| Pecho | 20.20–25.80 m |
-| Cuello | 25.80–26.40 m |
-| Cabeza | 26.40–30.00 m |
-| Ancho de hombros (con hombreras) | ≈14 m |
-| Ancho de pecho (base / arriba) | 6.4 / 9.2 m |
+| Apertura de piernas | 12° |
+| Muslos hacia adelante / pantorrillas compensadas | 10° / −10° (pie plano) |
+| Flexión de antebrazos | 40° (derecho) y 55° (izquierdo) |
+| Hombros y pecho | +25 % de ancho |
+| Brazos | −15 % de largo; antebrazos +20 % de grosor |
+| Suelas | aplanadas (tenían ≈ 22° de inclinación) |
 
 ## Uso
 
-- Abrir para comparar silueta y proporciones.
-- No es el archivo de producción final; sirve como referencia para `mz_central.blend` y `mz_extremidades.blend`.
-- Las capturas están en `docs/03_Capturas/`.
-
-## Regenerar
-
-```powershell
-& "C:\Program Files\Blender Foundation\Blender 5.2\blender.exe" `
-  --background --factory-startup `
-  --python tools/blender/build_blockout.py
-```
+Abrir para revisar la composición o regenerar los GLB. No editar a la vez que el compañero.
