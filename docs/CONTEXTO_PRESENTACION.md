@@ -15,7 +15,7 @@
 
 | Dato | Valor |
 |---|---|
-| Mazinger | 22 mallas · 11 942 triángulos · 11 materiales · GLB 0.74 MB |
+| Mazinger | 22 mallas · 11 942 triángulos · 11 materiales · UV + mapa de rugosidad · GLB 0.92 MB |
 | Entorno | 14 mallas · 93 888 triángulos · 5 materiales · GLB 5.79 MB |
 | Edificios | 10 (18–105 m) · calle 50 m · aceras y suelo |
 | Humo | 21 nubes (Blender) · sprites animados (web) |
@@ -27,7 +27,8 @@
 ```text
 blender/        Assets para Entorno · Partes Unidas · blockout (escena final) · central · extremidades · referencias · materiales.blend
 docs/           00_Blueprint · 01_Informes · 02_Referencias · 03_Capturas · 04_Entrega · CREDITOS · FLUJO · NOMENCLATURA
-nuevo/          web/ (Three.js) · exports/models/ (GLB) · docs/ (documento final, checklist, este contexto) · .md actualizados
+nuevo/          web/ (Three.js, versión final) · exports/models/ (GLB)
+blender/texturas/  T_MZ_Metal_Rugosidad.png
 CHANGELOG.md · README.md
 ```
 
@@ -35,7 +36,7 @@ CHANGELOG.md · README.md
 
 - Referencias: `docs/02_Referencias/` y `blender/referencias/`.
 - Avance de extremidades y cabeza: `blender/referencias/Avance Extremidades 1–5`, `CABEZAWIP.PNG`.
-- Capturas de Blender: `docs/03_Capturas/` (de noviembre a diciembre).
+- Capturas de Blender: `docs/03_Capturas/` (de noviembre a diciembre) y las finales `Final_*.png` (escena y frente de Mazinger en sólido, wireframe y materiales).
 - Web: ejecutar `nuevo/web` y capturar la vista de referencia, el wireframe y la selección de una pieza.
 
 ## Propuesta de diapositivas (≈ 12)
@@ -47,7 +48,7 @@ CHANGELOG.md · README.md
 5. **Modelado por partes:** torso, cabeza, brazos, piernas; trabajo en archivos separados y unión.
 6. **De pieza rígida a articulada:** codos y rodillas, jerarquía y orígenes.
 7. **Proporciones y pose:** antes/después y medidas contra la referencia.
-8. **Materiales:** paleta, ojos emisivos y fachada procedural.
+8. **Materiales y texturas:** paleta, UV y mapa de rugosidad, ojos emisivos y fachada procedural.
 9. **Entorno y composición:** edificios, calle, humo y cámara.
 10. **Optimización y exportación:** GLB, cifras, qué no viaja a glTF y cómo se resuelve.
 11. **Three.js:** estructura, luces, cámara fija, OrbitControls, bloom, humo, raycasting (demostración).
@@ -63,4 +64,4 @@ CHANGELOG.md · README.md
 ## Pendiente
 
 - Video demostración (máx. 3 min): se trabaja al final.
-- Texturas de imagen PBR y capturas actualizadas (ver `CHECKLIST_ENUNCIADO.md`).
+- Captura de la web en funcionamiento y prueba en otro equipo (ver `CHECKLIST_ENUNCIADO.md`).

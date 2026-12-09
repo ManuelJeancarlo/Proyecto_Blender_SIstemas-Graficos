@@ -1,32 +1,23 @@
 # 04 — Entrega
 
-## ZIP único
+**Plataforma:** Microsoft Teams · **Fecha:** 9 de diciembre de 2026 (confirmar hora de cierre).
 
-```text
-MazingerZ_Fase2_Becker_Rodriguez.zip
-```
+## Contenido sugerido del ZIP
 
-## Contenido obligatorio
+- [ ] `README_INSTRUCCIONES.txt` (abrir los `.blend`, servir la web, créditos).
+- [ ] Carpeta de archivos Blender finales (`blender/`).
+- [ ] Dos GLB: `mazinger.glb`, `entorno_urbano.glb` (`nuevo/exports/models/`).
+- [ ] Carpeta `web/` completa (`nuevo/web/`, incluye `lib/three/` y los GLB).
+- [ ] Documento final (`docs/01_Informes/Documento_Final.md`; PDF si se exige).
+- [x] Capturas sólida y wireframe de la escena final (`docs/03_Capturas/Final_*.png`).
+- [ ] Captura de la web en funcionamiento.
+- [ ] Créditos y licencias.
+- [ ] Video demostración MP4 (máx. 3 min) — pendiente.
 
-- [ ] `README_INSTRUCCIONES.txt` (cómo abrir los `.blend`, cómo servir la web, créditos).
-- [ ] Archivos Blender: `mz_central.blend`, `mz_extremidades.blend`, `entorno_urbano.blend`, `materiales.blend`, `escena_maestra.blend`.
-- [ ] Dos GLB: `mazinger.glb`, `entorno_urbano.glb`.
-- [ ] Carpeta `web/` completa y funcional con servidor local.
-- [ ] Informe PDF (1–2 páginas de Fase 2; documento final de máximo 5 páginas).
-- [ ] Capturas sólidas y wireframe.
-- [ ] Créditos y licencias (`docs/CREDITOS_LICENCIAS.md`, exportado a PDF o TXT).
-- [ ] `Demo_Fase2_Becker_Rodriguez.mp4` (máximo 3 minutos).
+## Antes de subir
 
-## Checklist antes de subir
-
-- [ ] El ZIP descomprimido se probó en otra computadora.
-- [ ] La web carga con `python -m http.server` y rutas relativas.
-- [ ] Los GLB abren sin errores.
-- [ ] No hay rutas `C:\Users\...` en los archivos.
-- [ ] Los `.blend` tienen recursos empaquetados o rutas relativas.
-- [ ] El video muestra Blender y la web.
-- [ ] El nombre del ZIP es exacto.
-
-## Fecha
-
-**9 de diciembre de 2026** — Microsoft Teams. Confirmar la hora exacta de cierre.
+- [ ] Descomprimir y probar en otra computadora (`python -m http.server 8000` dentro de `web/`).
+- [ ] Sin rutas `C:\Users\...` en los archivos.
+- [ ] Los GLB abren sin errores en el visor.
+- [ ] El video muestra Blender y la web (y explica decisiones técnicas).
+- [ ] Nombre del ZIP acordado con el equipo (el repo anterior usaba `MazingerZ_Fase2_Becker_Rodriguez.zip`).

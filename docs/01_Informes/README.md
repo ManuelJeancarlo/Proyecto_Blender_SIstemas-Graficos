@@ -1,18 +1,10 @@
 # 01 — Informes
 
-- [`Informe_Fase2_Blockout.md`](Informe_Fase2_Blockout.md) — borrador del informe de progreso de la Fase 2 (1–2 páginas).
+- [`Informe_Fase2_Blockout.md`](Informe_Fase2_Blockout.md) — informe de progreso de la Fase 2 (histórico, escala 30 m).
+- [`Documento_Final.md`](Documento_Final.md) — **documento final** (máx. 5 páginas) del enunciado.
 
 ## Pendientes
 
-- [ ] Revisar el borrador con el equipo.
-- [ ] Agregar captura del visor Three.js.
-- [ ] Exportar a PDF.
-- [ ] Guardar la versión PDF en esta carpeta.
-- [ ] Incluir el PDF en el ZIP final.
-
-## Convención
-
-```text
-Informe_Fase2_Becker_Rodriguez.pdf
-Documento_Final_Becker_Rodriguez.pdf
-```
+- [ ] Revisar con el equipo y añadir capturas actualizadas.
+- [ ] Exportar a PDF si el profesor lo exige (el enunciado no fija el formato).
+- [ ] Incluir en el ZIP final.

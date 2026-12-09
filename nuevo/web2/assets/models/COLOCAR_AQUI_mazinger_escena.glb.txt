@@ -1,0 +1,2 @@
+Coloca aquí tu archivo exportado desde Blender nombrado exactamente como:
+mazinger_escena.glb

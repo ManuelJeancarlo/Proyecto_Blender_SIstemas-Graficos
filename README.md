@@ -4,28 +4,36 @@
 **Profesor:** Ezequiel Aguilar González
 **Equipo:** Manuel Becker · David Rodríguez
 **Entrega:** 9 de diciembre de 2026 · Microsoft Teams
-**Estado:** blockout de proporciones completado (v001).
+**Estado:** Blender, GLB y web Three.js listos · pendiente el video demostración (máx. 3 min).
+
+> Este README es la versión actualizada (08-dic-2026). Refleja la estructura real del repositorio tras la limpieza de carpetas. Los entregables nuevos (web y GLB) están en la carpeta [`nuevo/`](nuevo/).
 
 ---
 
 ## Qué es
 
-Una escena 3D estática y **low poly** de Mazinger Z a escala gigante en un entorno urbano, con humo simple obligatorio y fuego opcional. El modelo se exporta a GLB y se presenta en una aplicación web con **Three.js** y **OrbitControls**.
+Escena 3D estática de **Mazinger Z a escala gigante en una avenida urbana**, modelada en Blender y publicada en una aplicación web con **Three.js** y **OrbitControls**. Incluye humo animado, ojos emisivos con efecto de brillo, edificios con fachada procedural y una cámara de referencia fija que reproduce la imagen de inspiración.
 
-Alcance aprobado: robot estático + edificio + suelo urbano sencillo + humo. **Sin rig, caminata, combate ni físicas complejas.**
+Alcance aprobado: robot estático + edificios + calle + humo. **Sin rig, caminata, combate ni físicas complejas.** (La escena sí tiene pose: piernas abiertas, rodillas y codos flexionados.)
 
 ## Estado actual
 
 | Entregable | Estado |
 |---|---|
-| Estructura de carpetas, repo y versiones (P2-02) | ✅ |
-| Blockout completo de proporciones (P2-04) | ✅ |
-| Cabeza, torso, pecho, abdomen y cintura (P2-05) | 🟡 blockout listo; falta detalle |
-| Extremidades (David) | ⏳ |
-| Entorno urbano (David) | ⏳ |
-| Materiales PBR y texturas | ⏳ |
-| Humo / fuego | ⏳ |
-| GLB finales + web + informe + video | ⏳ |
+| Estructura de carpetas y repositorio | ✅ |
+| Modelo de Mazinger (cabeza, torso, brazos, antebrazos, muslos, pantorrillas) | ✅ |
+| Pose: piernas abiertas, rodillas y codos flexionados, pies planos | ✅ |
+| Materiales (11 de Mazinger + 5 de entorno) | ✅ |
+| Entorno urbano: 10 edificios + calle + aceras + suelo | ✅ |
+| Humo simple (21 nubes en Blender; sprites animados en la web) | ✅ |
+| Ojos brillantes (material emisivo + bloom) | ✅ |
+| GLB finales: `mazinger.glb` y `entorno_urbano.glb` | ✅ |
+| Web Three.js con OrbitControls y raycasting | ✅ (probar en el equipo de entrega) |
+| Documento final (.md) | ✅ |
+| Textura PBR con UV (mapa de rugosidad `T_MZ_Metal_Rugosidad.png`, 10 de 11 materiales de Mazinger) | ✅ |
+| Iluminación atmosférica (cielo físico + sol + contraluz cálido + relleno frío) | ✅ |
+| Capturas sólida, wireframe y materiales de la escena final | ✅ `docs/03_Capturas/Final_*.png` (falta una captura de la web) |
+| Video demostración (máx. 3 min) | ⏳ se trabaja al final |
 
 ## Arranque rápido
 
@@ -33,120 +41,73 @@ Alcance aprobado: robot estático + edificio + suelo urbano sencillo + humo. **S
 
 Abrir con **Blender 5.2 LTS**:
 
-- `blender/blockout/mz_blockout_completo.blend` — referencia de proporciones de todo el cuerpo.
-- `blender/central/mz_central.blend` — partes de Manuel (P2-05).
-- `blender/escena_maestra.blend` — integración por Link + entorno placeholder.
-- `blender/materiales.blend` — paleta `MAT_MZ_*`.
-
-### Regenerar el blockout
-
-```powershell
-& "C:\Program Files\Blender Foundation\Blender 5.2\blender.exe" `
-  --background --factory-startup `
-  --python tools/blender/build_blockout.py
-```
-
-Genera los `.blend`, el GLB y las capturas de `docs/03_Capturas/`.
+- `blender/blockout/MazingerEscena_Blockout2.blend` — **escena final** (Mazinger + edificios + calle + humo + cámara).
+- `blender/Partes Unidas/MazingerFinalV2.blend` — Mazinger completo, sin entorno.
+- `blender/materiales.blend` — paleta de materiales.
 
 ### Web
 
 ```powershell
+cd nuevo\web
 python -m http.server 8000
 ```
 
-Abrir <http://localhost:8000/web/>.
+Abrir <http://localhost:8000/>. También sirve `nuevo\web\iniciar_servidor.bat` (doble clic).
 
-> No abrir `index.html` con doble clic: los módulos ES y el GLB necesitan un servidor HTTP.
+> No abrir `index.html` con doble clic: los módulos ES y los GLB necesitan un servidor HTTP. Three.js está vendorizado en `web/lib/three/`, así que no hace falta internet.
 
-## Estructura
+## Estructura real del repositorio
 
 ```text
 .
 ├─ blender/
-│  ├─ blockout/mz_blockout_completo.blend   # referencia de proporciones
-│  ├─ central/mz_central.blend              # Manuel: cabeza, torso, abdomen, cintura
-│  ├─ extremidades/                         # David: brazos y piernas
-│  ├─ entorno/                              # David: entorno urbano
-│  ├─ materiales.blend                      # paleta MAT_MZ_*
-│  └─ escena_maestra.blend                  # integración por Link
-├─ exports/
-│  └─ models/mazinger.glb                   # blockout v001
-├─ web/
-│  ├─ index.html
-│  ├─ css/style.css
-│  ├─ js/main.js
-│  ├─ lib/three/                            # Three.js 0.187 vendorizado
-│  └─ assets/models/mazinger.glb
+│  ├─ Assets para Entorno/        # "Residential Buildings Set" (assets de terceros) + variantes
+│  ├─ Partes Unidas/              # MazingerFinal.blend, MazingerFinalV2.blend
+│  ├─ blockout/                   # MazingerEscena_Blockout.blend / Blockout2.blend (escena final)
+│  ├─ central/                    # solo README (el torso y la cabeza viven en extremidades/)
+│  ├─ extremidades/               # Torso.blend, Cabeza Mazinger WIP.blend, MZ_Forearm_L_R.blend, MZ_Piernas_L_R.blend
+│  ├─ referencias/                # imágenes de referencia y avances
+│  ├─ texturas/                   # T_MZ_Metal_Rugosidad.png (mapa de rugosidad 512×512)
+│  └─ materiales.blend            # paleta inicial MAT_MZ_* (referencia de colores)
 ├─ docs/
-│  ├─ 00_Blueprint/                         # concepto y alcance
-│  ├─ 01_Informes/                          # informe de Fase 2
-│  ├─ 02_Referencias/                       # moodboard y créditos
-│  ├─ 03_Capturas/                          # renders y capturas
-│  ├─ 04_Entrega/                           # checklist del ZIP
-│  ├─ FLUJO_COLABORATIVO.md
-│  └─ NOMENCLATURA.md
-├─ tools/blender/build_blockout.py
-├─ tools/blender/verify_blend.py
-├─ deliverables/                            # staging del ZIP final
-├─ .gitattributes
-├─ .gitignore
+│  ├─ 00_Blueprint/               # concepto, enunciado, instrucciones
+│  ├─ 01_Informes/                # informe de Fase 2 (histórico) y documento final
+│  ├─ 02_Referencias/
+│  ├─ 03_Capturas/                # capturas de Blender (Final_*.png = escena final)
+│  ├─ 04_Entrega/                 # checklist del ZIP
+│  ├─ CREDITOS_LICENCIAS.md · FLUJO_COLABORATIVO.md · NOMENCLATURA.md
+│  └─ CHECKLIST_ENUNCIADO.md · CONTEXTO_PRESENTACION.md
+├─ nuevo/                         # entregables nuevos (versión final)
+│  ├─ web/                        # aplicación Three.js (index.html, css/, js/, lib/three/, assets/models/)
+│  └─ exports/models/             # mazinger.glb · entorno_urbano.glb
+├─ .gitattributes · .gitignore
 ├─ CHANGELOG.md
 └─ README.md
 ```
 
-## Tarjetas de Trello
-
-| Código | Tarea | Responsable | Estado |
-|---|---|---|---|
-| P2-02 | Crear estructura de carpetas, repositorio y versiones | Manuel | ✅ |
-| P2-04 | Construir blockout completo | Manuel | ✅ |
-| P2-05 | Modelar cabeza, torso, pecho, abdomen y cintura | Manuel | 🟡 vence 1 dic |
+> Ya no existen `exports/`, `web/`, `tools/`, `deliverables/`, `escena_maestra.blend` ni `mz_blockout_completo.blend` en la raíz: se eliminaron o se reemplazaron por lo anterior.
 
 ## Convenciones
 
-- **Unidades:** 1 unidad = 1 metro. Mazinger mide 30 m (≈31 m con cuernos).
-- **Ejes:** +Z arriba, personaje mira hacia −Y, +X = izquierda del personaje.
-- **Nombres:** `MZ_Head_Helmet`, `MZ_Forearm_L/R`, `ENV_Building_01`, `MAT_MZ_Red`, `T_MZ_Body_BaseColor_1024.png`.
-- **Archivos:** `mz_central.blend`, `mz_extremidades.blend`, `entorno_urbano.blend`, `materiales.blend`, `escena_maestra.blend`.
-- **Versiones:** en commits y tags (`fase2-blockout-v001`), no en el nombre del archivo.
+- **Unidades:** 1 unidad = 1 metro. En la escena Mazinger mide **≈ 85 m** (el modelo base se escaló ×9.05 con el empty `Mazinger_Master`).
+- **Ejes (Blender):** +Z arriba, el personaje mira hacia −Y, +X = izquierda del personaje. En Three.js: `(x, y, z) = (x, z, −y)`.
+- **Nombres:** las piezas del modelo final usan nombres en español (`Pecho`, `Brazo_Izq`, `Antebrazo_Der`, `Muslo_Izq`, `Pantorrilla_Der`…). Ver [`docs/NOMENCLATURA.md`](docs/NOMENCLATURA.md).
+- **Jerarquía:** `Mazinger_Master` (escala) → `Mazinger_Torso_Cabeza_ROOT` y piezas sueltas; el antebrazo es hijo del brazo y la pantorrilla del muslo.
 
-Ver [`docs/NOMENCLATURA.md`](docs/NOMENCLATURA.md) y [`docs/FLUJO_COLABORATIVO.md`](docs/FLUJO_COLABORATIVO.md).
+## Interacciones de la web
 
-## Flujo colaborativo
-
-1. Cada quien edita **solo su** `.blend`.
-2. La integración se hace por **Link** en `escena_maestra.blend`.
-3. Para la entrega se hace una copia consolidada con **Append** y se empaquetan los recursos.
-4. Nunca editar el mismo `.blend` al mismo tiempo.
-5. GitHub para web, documentación y assets; carpeta compartida con historial para los `.blend` pesados.
-
-## Capturas
-
-| Vista | Archivo |
+| Interacción | Cómo |
 |---|---|
-| 3/4 sólida | `docs/03_Capturas/blockout_3q.png` |
-| Frontal ortográfica | `docs/03_Capturas/blockout_front.png` |
-| Wireframe | `docs/03_Capturas/blockout_wireframe.png` |
-| Materiales | `docs/03_Capturas/materiales_palette.png` |
-| Escena maestra | `docs/03_Capturas/escena_maestra_blockout.png` |
-| Visor Three.js | `docs/03_Capturas/web_viewer.png` |
-
-## Entregables finales
-
-- Archivos `.blend` finales.
-- `mazinger.glb` y `entorno_urbano.glb`.
-- Web Three.js funcional con OrbitControls.
-- Informe PDF (1–2 páginas de Fase 2; documento final de máximo 5 páginas).
-- Capturas sólidas y wireframe.
-- Créditos y licencias.
-- `Demo_Fase2_Becker_Rodriguez.mp4` (máximo 3 minutos).
-- ZIP único: `MazingerZ_Fase2_Becker_Rodriguez.zip`.
-
-Ver [`docs/04_Entrega/README.md`](docs/04_Entrega/README.md).
+| Orbitar / zoom / desplazar | Arrastrar · rueda · clic derecho (OrbitControls con amortiguación y límites) |
+| Vista de referencia | Botón: la cámara vuelve con animación a la vista fija de la imagen de inspiración |
+| Auto-rotar | Casilla |
+| Wireframe | Casilla |
+| Humo | Casilla (sprites animados) |
+| Ojos brillantes | Casilla (emisivo + bloom) |
+| Seleccionar pieza | Clic: caja resaltada, nombre, triángulos y material |
 
 ## Créditos
 
-- **Mazinger Z / Mazinkaiser** — Go Nagai / Dynamic Planning. Trabajo académico sin fines comerciales.
-- **Blender** — Blender Foundation (GPL).
-- **Three.js** — three.js authors (MIT).
-- Referencia visual en `docs/02_Referencias/`.
+- **Mazinger Z** — Go Nagai / Dynamic Planning. Trabajo académico sin fines comerciales.
+- **Blender** — Blender Foundation (GPL) · **Three.js r160** — three.js authors (MIT).
+- Edificios: *Residential Buildings Set* (assets de terceros; ver [`docs/CREDITOS_LICENCIAS.md`](docs/CREDITOS_LICENCIAS.md)).

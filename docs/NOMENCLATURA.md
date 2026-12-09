@@ -1,119 +1,57 @@
-# Nomenclatura del proyecto
+# Nomenclatura del proyecto (estado real)
 
-Convención basada en la guía del curso y en los ejemplos dados por el profesor:
+La convención inicial (`MZ_*`, `ENV_*`, `MAT_*`) quedó solo como guía. El modelo final usa **nombres descriptivos en español**, que son los que reconocen la exportación y la web.
 
-```text
-MZ_Head_Helmet
-MZ_Forearm_L / MZ_Forearm_R
-ENV_Building_01
-MAT_MZ_Red
-T_MZ_Body_BaseColor_1024.png
-```
+## Objetos de Mazinger
 
-## 1. Prefijos
+| Zona | Objetos |
+|---|---|
+| Raíz | `Mazinger_Master` (escala y posición), `Mazinger_Torso_Cabeza_ROOT` |
+| Torso | `Pecho`, `Placa_Roja_Izq`, `Placa_Roja_Der`, `Abdomen`, `Cintura_Pelvis` |
+| Cabeza | `Rostro_Mandibula`, `Ojos`, `Cuello`, `Corona_U`, `Cuernos_Laterales`, `Pilder_Fuselaje`, `Pilder_Cupula`, `Pilder_Turbinas`, `Pilder_Aleta` |
+| Brazos | `Brazo_Izq` → `Antebrazo_Izq` · `Brazo_Der` → `Antebrazo_Der` |
+| Piernas | `Muslo_Izq` → `Pantorrilla_Izq` · `Muslo_Der` → `Pantorrilla_Der` |
 
-| Prefijo | Uso | Ejemplo |
-|---|---|---|
-| `MZ_` | Personaje Mazinger | `MZ_Torso_Chest` |
-| `ENV_` | Entorno urbano | `ENV_Building_01` |
-| `MAT_` | Materiales | `MAT_MZ_Red` |
-| `T_` | Texturas | `T_MZ_Body_BaseColor_1024.png` |
-| `CAM_` | Cámaras | `CAM_ThreeQuarter` |
-| `LGT_` | Luces | `LGT_Key` |
-| `REF_` | Referencias de escala | `REF_Human_Body` |
-| `TXT_` | Textos y etiquetas del tablero de materiales | `TXT_MAT_MZ_Red` |
+- `_Izq` = izquierda del personaje (+X en Blender, mirando hacia −Y); `_Der` = derecha (−X).
+- La pieza inferior es hija de la superior (la pantorrilla sigue al muslo).
+- Esta división existe solo en la escena final; `Partes Unidas/MazingerFinalV2.blend` conserva `Brazo_*` y `Pierna_*` de una pieza.
 
-## 2. Partes del personaje
+## Entorno y escena
 
-```text
-MZ_Head_Helmet
-MZ_Head_Face
-MZ_Head_Horn_L / MZ_Head_Horn_R
-MZ_Head_Crest
-MZ_Head_Eye_L / MZ_Head_Eye_R
-MZ_Head_MouthGrille
-MZ_Neck
-MZ_Torso_Chest
-MZ_Torso_ChestPlate_L / MZ_Torso_ChestPlate_R
-MZ_Torso_Abdomen_01..03
-MZ_Waist
-MZ_Waist_Crotch
-MZ_Pelvis
-MZ_Shoulder_L / MZ_Shoulder_R
-MZ_UpperArm_L / MZ_UpperArm_R
-MZ_Forearm_L / MZ_Forearm_R
-MZ_Hand_L / MZ_Hand_R
-MZ_Thigh_L / MZ_Thigh_R
-MZ_Knee_L / MZ_Knee_R
-MZ_Shin_L / MZ_Shin_R
-MZ_Foot_L / MZ_Foot_R
-```
+`Residential Buildings 001–010`, `Calle`, `Acera_Izq`, `Acera_Der`, `Suelo`, `Humo_00…Humo_20`, `Camera_Escena`, `Sol`, `Luz_Contraluz`, `Luz_Relleno`.
 
-Reglas:
+## Materiales
 
-- `_L` = izquierda del personaje (+X en Blender, mirando hacia −Y).
-- `_R` = derecha del personaje (−X).
-- Sufijos numéricos de dos dígitos para series: `_01`, `_02`, …, `_10`.
-- Un objeto = una pieza lógica. Las piezas pequeñas que se mueven juntas pueden compartir malla (por ejemplo, la rejilla de la boca).
+| Material | Uso |
+|---|---|
+| `Mazinger_Negro` | Hombros, pecho, pelvis |
+| `Mazinger_Blanco` | Abdomen, brazos superiores |
+| `Mazinger_Rojo` / `Rojo_Pilder` | Placas del pecho / cabeza |
+| `Mazinger_Azul_Oscuro` | Antebrazos, puños, pantorrillas |
+| `Azul_Rostro` / `Cristal_Azul` | Rostro / cúpula |
+| `Gris_Metal` | Muslos |
+| `Negro_Rejillas` | Rejilla de la boca |
+| `Amarillo_Ojos_Cuernos` | Cuernos laterales |
+| `Ojos_Brillantes` | Ojos (emisivo) |
+| `Fachada_Procedural` · `ground` | Edificios |
+| `Asfalto` · `Acera` · `Suelo_Ciudad` | Calle, aceras, suelo |
+| `Humo` | Nubes de humo |
+| `T_MZ_Metal_Rugosidad` (imagen) | Mapa de rugosidad aplicado a 10 materiales de Mazinger |
 
-## 3. Entorno
+> `Fachada_Procedural` y `Ojos_Brillantes` se reconocen por nombre en `web/js/main.js`: no renombrar.
+
+## Archivos
 
 ```text
-ENV_Ground
-ENV_Building_01
-ENV_Building_02
-ENV_Road_01
-ENV_Prop_Smoke_01
-ENV_Prop_Fire_01
+blender/blockout/MazingerEscena_Blockout2.blend     escena final
+blender/Partes Unidas/MazingerFinalV2.blend         Mazinger sin entorno
+blender/texturas/T_MZ_Metal_Rugosidad.png           textura (512×512)
+nuevo/exports/models/mazinger.glb · entorno_urbano.glb
+nuevo/web/assets/models/mazinger.glb · entorno_urbano.glb
 ```
 
-## 4. Materiales
+Archivos servidos por web: sin espacios, sin acentos y en minúsculas.
 
-| Material | Uso | Color base aproximado |
-|---|---|---|
-| `MAT_MZ_Red` | Pecho, cuernos, cinturón, crotch | `#9E0A12` |
-| `MAT_MZ_Black` | Torso, hombreras, manos, pelvis | `#050507` |
-| `MAT_MZ_White` | Abdomen, brazos, muslos | `#C7C9C7` |
-| `MAT_MZ_Blue` | Antebrazos, espinillas, pies | `#0A2A6B` |
-| `MAT_MZ_Gray` | Cuello, articulaciones, detalles | `#383B40` |
-| `MAT_MZ_Yellow` | Acentos | `#F29E05` |
-| `MAT_MZ_Eye` | Ojos emisivos | Naranja emisivo |
+## Versiones
 
-Los materiales deben tener **Fake User** en `materiales.blend` para que no se pierdan al guardar.
-
-## 5. Texturas
-
-```text
-T_MZ_Body_BaseColor_1024.png
-T_MZ_Body_Roughness_1024.png
-T_MZ_Body_Metallic_1024.png
-T_MZ_Body_Normal_1024.png
-T_ENV_Concrete_BaseColor_1024.png
-```
-
-- Prefijo `T_`, sujeto, mapa y resolución.
-- Potencias de dos: 512, 1024, 2048.
-- Formato PNG para mapas con alfa; JPG para base color sin alfa si se busca peso.
-- Rutas relativas dentro de `web/assets/textures/` o `blender/textures/`.
-
-## 6. Archivos
-
-```text
-blender/central/mz_central.blend
-blender/extremidades/mz_extremidades.blend
-blender/entorno/entorno_urbano.blend
-blender/materiales.blend
-blender/escena_maestra.blend
-exports/models/mazinger.glb
-exports/models/entorno_urbano.glb
-web/assets/models/mazinger.glb
-web/assets/models/entorno_urbano.glb
-```
-
-Sin espacios, sin acentos y en minúsculas para los archivos que se sirven por web.
-
-## 7. Versiones
-
-- La versión vive en el commit/tag, no en el nombre del archivo de producción.
-- Propiedad personalizada de escena: `version = "v001"`.
-- Historial sugerido: `v001` blockout, `v002` modelado central, `v003` extremidades, `v004` materiales, `v005` exportación y web.
+Historial en commits y tags. Propuesta: `v0.1.0` blockout · `v0.2.0` modelo, entorno, GLB y web (08-dic-2026).

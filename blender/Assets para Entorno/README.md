@@ -1,53 +1,21 @@
-# Entorno urbano — David
+# Assets para el entorno
 
-**Archivo a crear:** `entorno_urbano.blend`
-**Exportación:** `exports/models/entorno_urbano.glb`
-**Escala:** 1 unidad = 1 m. Mazinger mide 30 m.
+| Archivo | Uso |
+|---|---|
+| `00 Residential Buildings Set Array.blend` | **Usado.** 10 edificios (`Residential Buildings 001–010`) importados a la escena |
+| `01 Residential Buildings Set.blend`, `02 … BI Version.blend`, `03 … Blender Game Engine Version.blend`, `04 … Cycles Version.blend` | Variantes del mismo set (no usadas) |
 
-## Qué debe contener
+## Cómo se usaron
 
-Colección `ENV_Blockout` (o `ENV_Urbano` en la versión final):
+Se importaron los 10 edificios con *Append* y se colocaron a ambos lados de la calle (x = ±33 m). Los materiales originales dependían de imágenes que no estaban en el repositorio (`building_col_3.jpg`, `AussenWand_C.jpg`…), así que se sustituyó el material `hotel_glas` por **`Fachada_Procedural`** (ventanas por nodos) y se oscureció `ground`. En la web esta fachada se reproduce con un shader.
 
-```text
-ENV_Ground
-ENV_Building_01
-ENV_Building_02
-ENV_Building_03
-ENV_Road_01
-ENV_Sidewalk_01
-ENV_Prop_*
-```
+| Edificio | Alto aprox. |
+|---|---|
+| 010 | 105 m (torre junto al puño derecho) |
+| 009 / 008 / 007 | 87 / 72 / 69 m |
+| 006 / 005 / 004 | 47 / 40 / 36 m |
+| 003 / 002 / 001 | 29 / 22 / 18 m |
 
-## Criterios de composición
+## Pendiente
 
-- Un edificio principal icónico (referencia: Torre Latinoamericana) y 2–4 edificios secundarios.
-- Alturas sugeridas: 18–40 m para que Mazinger (30 m) domine la escena.
-- Suelo simple, con una calle o plataforma que dé escala.
-- Estilo low poly, bloques con biseles suaves y ventanas sugeridas con planos o materiales, sin geometría excesiva.
-- Dejar libre el centro para el robot; no bloquear la cámara 3/4.
-- Sin físicas ni animación.
-
-## Materiales
-
-- `MAT_ENV_Concrete`
-- `MAT_ENV_Glass`
-- `MAT_ENV_Ground`
-- `MAT_ENV_Asphalt` (si se agrega)
-
-## Exportación
-
-1. Seleccionar solo la colección del entorno.
-2. `File > Export > glTF 2.0 (.glb)`.
-3. Nombre: `entorno_urbano.glb`.
-4. Guardar en `exports/models/` y copiar a `web/assets/models/`.
-5. Verificar que el GLB abra en el visor y que las unidades coincidan.
-
-## Checklist
-
-- [ ] Edificio principal + secundarios.
-- [ ] Suelo y calle.
-- [ ] Materiales asignados.
-- [ ] Sin objetos fuera de escala.
-- [ ] GLB exportado y probado.
-- [ ] Captura en `docs/03_Capturas/`.
-- [ ] Commit con `P2-07: entorno urbano`.
+Confirmar autor y licencia del *Residential Buildings Set* y añadirlo a `docs/CREDITOS_LICENCIAS.md`.

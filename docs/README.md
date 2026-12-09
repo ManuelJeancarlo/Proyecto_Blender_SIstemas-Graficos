@@ -2,18 +2,16 @@
 
 | Carpeta | Contenido |
 |---|---|
-| `00_Blueprint/` | Concepto, alcance, referencias y enunciado. |
-| `01_Informes/` | Informes de progreso y documento final. |
-| `02_Referencias/` | Moodboard, imágenes de referencia y créditos. |
-| `03_Capturas/` | Capturas de Blender y del visor Three.js. |
+| `00_Blueprint/` | Concepto, alcance, enunciado oficial e instrucciones. |
+| `01_Informes/` | Informe de Fase 2 y **documento final**. |
+| `02_Referencias/` | Imágenes de referencia y créditos. |
+| `03_Capturas/` | Capturas de Blender y de la web. |
 | `04_Entrega/` | Checklist y manifiesto del ZIP final. |
 
-Documentos transversales:
+Documentos transversales: [`FLUJO_COLABORATIVO.md`](FLUJO_COLABORATIVO.md) · [`NOMENCLATURA.md`](NOMENCLATURA.md) · [`CREDITOS_LICENCIAS.md`](CREDITOS_LICENCIAS.md).
 
-- [`FLUJO_COLABORATIVO.md`](FLUJO_COLABORATIVO.md) — roles, archivos, Link/Append y versiones.
-- [`NOMENCLATURA.md`](NOMENCLATURA.md) — prefijos, nombres de objetos, materiales y texturas.
-- [`CREDITOS_LICENCIAS.md`](CREDITOS_LICENCIAS.md) — autoría, licencias de software y uso de referencias.
+Documentos nuevos de esta actualización: [`Documento_Final.md`](01_Informes/Documento_Final.md) · [`CHECKLIST_ENUNCIADO.md`](CHECKLIST_ENUNCIADO.md) · [`CONTEXTO_PRESENTACION.md`](CONTEXTO_PRESENTACION.md).
 
 ## Regla
 
-La documentación se escribe en Markdown y se exporta a PDF solo para la entrega. Las capturas deben estar en `03_Capturas/` con nombres descriptivos y sin espacios.
+La documentación se escribe en Markdown. Las capturas van en `03_Capturas/` con nombres descriptivos.
